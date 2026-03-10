@@ -1,0 +1,125 @@
+{
+  "target_column": "Target",
+  "problem_type": "classification",
+  "task_description": "Predict the target variable from cleaned business data",
+  "llm_plan_status": "ok",
+  "llm_actions_count": 6,
+  "llm_actions_applied": [
+    {
+      "action": "add_ratio_feature",
+      "source_columns": [
+        "Curricular units 1st sem (approved)",
+        "Curricular units 1st sem (enrolled)"
+      ],
+      "new_column": "approval_rate_1st_sem",
+      "reason": "To capture the efficiency of the first semester's curriculum in terms of approved units relative to enrolled units."
+    },
+    {
+      "action": "add_ratio_feature",
+      "source_columns": [
+        "Curricular units 2nd sem (approved)",
+        "Curricular units 2nd sem (enrolled)"
+      ],
+      "new_column": "approval_rate_2nd_sem",
+      "reason": "To capture the efficiency of the second semester's curriculum in terms of approved units relative to enrolled units."
+    },
+    {
+      "action": "add_difference_feature",
+      "source_columns": [
+        "Curricular units 1st sem (credited)",
+        "Curricular units 1st sem (evaluations)"
+      ],
+      "new_column": "credit_eval_diff_1st_sem",
+      "reason": "To understand the difference between credited and evaluated units in the first semester."
+    },
+    {
+      "action": "add_difference_feature",
+      "source_columns": [
+        "Curricular units 2nd sem (credited)",
+        "Curricular units 2nd sem (evaluations)"
+      ],
+      "new_column": "credit_eval_diff_2nd_sem",
+      "reason": "To understand the difference between credited and evaluated units in the second semester."
+    },
+    {
+      "action": "add_log_feature",
+      "source_columns": [
+        "Admission grade"
+      ],
+      "new_column": "log_admission_grade",
+      "reason": "To normalize the admission grade and reduce skewness in the distribution."
+    },
+    {
+      "action": "add_binned_feature",
+      "source_columns": [
+        "Age at enrollment"
+      ],
+      "new_column": "age_bins",
+      "reason": "To categorize age at enrollment into bins for better interpretability and to capture non-linear relationships."
+    }
+  ],
+  "dropped_columns": {
+    "general_drop": [],
+    "constant_columns": [],
+    "high_correlation_drop": [
+      "log_admission_grade"
+    ]
+  },
+  "used_columns": {
+    "numeric": [
+      "Marital status",
+      "Application mode",
+      "Application order",
+      "Course",
+      "Daytime/evening attendance\t",
+      "Previous qualification",
+      "Previous qualification (grade)",
+      "Nacionality",
+      "Mother's qualification",
+      "Father's qualification",
+      "Mother's occupation",
+      "Father's occupation",
+      "Admission grade",
+      "Displaced",
+      "Educational special needs",
+      "Debtor",
+      "Tuition fees up to date",
+      "Gender",
+      "Scholarship holder",
+      "Age at enrollment",
+      "International",
+      "Curricular units 1st sem (credited)",
+      "Curricular units 1st sem (enrolled)",
+      "Curricular units 1st sem (evaluations)",
+      "Curricular units 1st sem (approved)",
+      "Curricular units 1st sem (grade)",
+      "Curricular units 1st sem (without evaluations)",
+      "Curricular units 2nd sem (credited)",
+      "Curricular units 2nd sem (enrolled)",
+      "Curricular units 2nd sem (evaluations)",
+      "Curricular units 2nd sem (approved)",
+      "Curricular units 2nd sem (grade)",
+      "Curricular units 2nd sem (without evaluations)",
+      "Unemployment rate",
+      "Inflation rate",
+      "GDP",
+      "approval_rate_1st_sem",
+      "approval_rate_2nd_sem",
+      "credit_eval_diff_1st_sem",
+      "credit_eval_diff_2nd_sem",
+      "approval_rate_1st_sem",
+      "approval_rate_2nd_sem",
+      "credit_eval_diff_1st_sem",
+      "credit_eval_diff_2nd_sem",
+      "log_admission_grade"
+    ],
+    "categorical": [
+      "age_bins",
+      "age_bins"
+    ],
+    "datetime": [],
+    "text": [],
+    "bool_as_numeric": []
+  },
+  "final_feature_count": 44
+}

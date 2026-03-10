@@ -1,0 +1,5 @@
+.env
+csv/merged_dataset.csv
+*.csv
+.venv/
+__pycache__/

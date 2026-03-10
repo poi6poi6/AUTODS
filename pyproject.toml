@@ -1,0 +1,17 @@
+[project]
+name = "longchain"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "langchain>=1.2.10",
+    "langchain-google-genai>=4.2.1",
+    "langchain-openai>=1.1.11",
+    "langgraph>=1.0.10",
+    "matplotlib>=3.10.8",
+    "openai>=2.26.0",
+    "pandas>=3.0.1",
+    "python-dotenv>=1.2.2",
+    "scikit-learn>=1.8.0",
+]

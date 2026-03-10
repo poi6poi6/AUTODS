@@ -1,0 +1,631 @@
+{
+  "config": {
+    "target_column": "Target",
+    "problem_type": "classification",
+    "task_description": "Predict the target variable from cleaned business data",
+    "missing_drop_threshold": 0.6,
+    "id_unique_ratio_threshold": 0.95,
+    "text_unique_ratio_threshold": 0.85,
+    "rare_category_threshold": 0.01,
+    "rare_category_label": "__RARE__",
+    "parse_datetime_strings": true,
+    "scale_numeric": true,
+    "drop_high_correlation": true,
+    "correlation_threshold": 0.95,
+    "save_artifacts": true,
+    "output_dir": "feature_outputs",
+    "random_state": 42,
+    "use_llm_planner": true,
+    "llm_model": "gpt-4o-mini",
+    "llm_temperature": 0.0
+  },
+  "column_profiles": [
+    {
+      "name": "Marital status",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 6,
+      "sample_values": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "Application mode",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 18,
+      "sample_values": [
+        "43",
+        "39",
+        "44",
+        "16",
+        "17"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "Application order",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 8,
+      "sample_values": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "Course",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 17,
+      "sample_values": [
+        "9238",
+        "9130",
+        "9003",
+        "9070",
+        "9500"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "Daytime/evening attendance\t",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 2,
+      "sample_values": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "Previous qualification",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 17,
+      "sample_values": [
+        "39",
+        "1",
+        "39",
+        "1",
+        "1"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "Previous qualification (grade)",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 99,
+      "sample_values": [
+        "120.0",
+        "133.1",
+        "140.0",
+        "125.0",
+        "142.0"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "Nacionality",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 19,
+      "sample_values": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "Mother's qualification",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 28,
+      "sample_values": [
+        "2",
+        "1",
+        "1",
+        "1",
+        "37"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "Father's qualification",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 32,
+      "sample_values": [
+        "1",
+        "1",
+        "38",
+        "1",
+        "37"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "Mother's occupation",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 31,
+      "sample_values": [
+        "1",
+        "90",
+        "9",
+        "4",
+        "5"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "Father's occupation",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 41,
+      "sample_values": [
+        "2",
+        "1",
+        "6",
+        "4",
+        "5"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "Admission grade",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 591,
+      "sample_values": [
+        "118.6",
+        "120.0",
+        "140.0",
+        "120.8",
+        "131.3"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "Displaced",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 2,
+      "sample_values": [
+        "0",
+        "1",
+        "0",
+        "1",
+        "1"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "Educational special needs",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 2,
+      "sample_values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "Debtor",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 2,
+      "sample_values": [
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "Tuition fees up to date",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 2,
+      "sample_values": [
+        "1",
+        "0",
+        "1",
+        "1",
+        "1"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "Gender",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 2,
+      "sample_values": [
+        "1",
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "Scholarship holder",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 2,
+      "sample_values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "Age at enrollment",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 46,
+      "sample_values": [
+        "21",
+        "41",
+        "21",
+        "18",
+        "19"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "International",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 2,
+      "sample_values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "Curricular units 1st sem (credited)",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 21,
+      "sample_values": [
+        "9",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "Curricular units 1st sem (enrolled)",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 23,
+      "sample_values": [
+        "11",
+        "5",
+        "6",
+        "6",
+        "8"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "Curricular units 1st sem (evaluations)",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 35,
+      "sample_values": [
+        "14",
+        "5",
+        "13",
+        "6",
+        "8"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "Curricular units 1st sem (approved)",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 23,
+      "sample_values": [
+        "10",
+        "0",
+        "4",
+        "6",
+        "7"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "Curricular units 1st sem (grade)",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 683,
+      "sample_values": [
+        "12.4",
+        "0.0",
+        "11.75",
+        "14.5",
+        "14.731428571428571"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "Curricular units 1st sem (without evaluations)",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 11,
+      "sample_values": [
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "Curricular units 2nd sem (credited)",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 19,
+      "sample_values": [
+        "6",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "Curricular units 2nd sem (enrolled)",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 22,
+      "sample_values": [
+        "10",
+        "5",
+        "6",
+        "6",
+        "8"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "Curricular units 2nd sem (evaluations)",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 30,
+      "sample_values": [
+        "13",
+        "5",
+        "15",
+        "6",
+        "8"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "Curricular units 2nd sem (approved)",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 20,
+      "sample_values": [
+        "10",
+        "0",
+        "4",
+        "6",
+        "7"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "Curricular units 2nd sem (grade)",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 674,
+      "sample_values": [
+        "11.8",
+        "0.0",
+        "10.5",
+        "12.833333333333334",
+        "14.731428571428571"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "Curricular units 2nd sem (without evaluations)",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 10,
+      "sample_values": [
+        "0",
+        "5",
+        "0",
+        "0",
+        "0"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "Unemployment rate",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 10,
+      "sample_values": [
+        "13.9",
+        "12.7",
+        "15.5",
+        "12.4",
+        "10.8"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "Inflation rate",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 9,
+      "sample_values": [
+        "-0.3",
+        "3.7",
+        "2.8",
+        "0.5",
+        "1.4"
+      ],
+      "dropped_reason": null
+    },
+    {
+      "name": "GDP",
+      "inferred_type": "numeric",
+      "missing_ratio": 0.0,
+      "nunique": 10,
+      "sample_values": [
+        "0.79",
+        "-1.7",
+        "-4.06",
+        "1.79",
+        "1.74"
+      ],
+      "dropped_reason": null
+    }
+  ],
+  "feature_names": [
+    "Marital_status",
+    "Application_mode",
+    "Application_order",
+    "Course",
+    "Daytime_evening_attendance",
+    "Previous_qualification",
+    "Previous_qualification_grade",
+    "Nacionality",
+    "Mother_s_qualification",
+    "Father_s_qualification",
+    "Mother_s_occupation",
+    "Father_s_occupation",
+    "Admission_grade",
+    "Displaced",
+    "Educational_special_needs",
+    "Debtor",
+    "Tuition_fees_up_to_date",
+    "Gender",
+    "Scholarship_holder",
+    "Age_at_enrollment",
+    "International",
+    "Curricular_units_1st_sem_credited",
+    "Curricular_units_1st_sem_enrolled",
+    "Curricular_units_1st_sem_evaluations",
+    "Curricular_units_1st_sem_approved",
+    "Curricular_units_1st_sem_grade",
+    "Curricular_units_1st_sem_without_evaluations",
+    "Curricular_units_2nd_sem_credited",
+    "Curricular_units_2nd_sem_enrolled",
+    "Curricular_units_2nd_sem_evaluations",
+    "Curricular_units_2nd_sem_approved",
+    "Curricular_units_2nd_sem_grade",
+    "Curricular_units_2nd_sem_without_evaluations",
+    "Unemployment_rate",
+    "Inflation_rate",
+    "GDP",
+    "approval_rate_1st_sem",
+    "approval_rate_2nd_sem",
+    "credit_eval_diff_1st_sem",
+    "credit_eval_diff_2nd_sem",
+    "age_bins_16_999_19_0",
+    "age_bins_19_0_20_0",
+    "age_bins_20_0_25_0",
+    "age_bins_25_0_70_0"
+  ],
+  "llm_plan": {
+    "planner_status": "ok",
+    "actions": [
+      {
+        "action": "add_ratio_feature",
+        "source_columns": [
+          "Curricular units 1st sem (approved)",
+          "Curricular units 1st sem (enrolled)"
+        ],
+        "new_column": "approval_rate_1st_sem",
+        "reason": "To capture the efficiency of the first semester's curriculum in terms of approved units relative to enrolled units."
+      },
+      {
+        "action": "add_ratio_feature",
+        "source_columns": [
+          "Curricular units 2nd sem (approved)",
+          "Curricular units 2nd sem (enrolled)"
+        ],
+        "new_column": "approval_rate_2nd_sem",
+        "reason": "To capture the efficiency of the second semester's curriculum in terms of approved units relative to enrolled units."
+      },
+      {
+        "action": "add_difference_feature",
+        "source_columns": [
+          "Curricular units 1st sem (credited)",
+          "Curricular units 1st sem (evaluations)"
+        ],
+        "new_column": "credit_eval_diff_1st_sem",
+        "reason": "To understand the difference between credited and evaluated units in the first semester."
+      },
+      {
+        "action": "add_difference_feature",
+        "source_columns": [
+          "Curricular units 2nd sem (credited)",
+          "Curricular units 2nd sem (evaluations)"
+        ],
+        "new_column": "credit_eval_diff_2nd_sem",
+        "reason": "To understand the difference between credited and evaluated units in the second semester."
+      },
+      {
+        "action": "add_log_feature",
+        "source_columns": [
+          "Admission grade"
+        ],
+        "new_column": "log_admission_grade",
+        "reason": "To normalize the admission grade and reduce skewness in the distribution."
+      },
+      {
+        "action": "add_binned_feature",
+        "source_columns": [
+          "Age at enrollment"
+        ],
+        "new_column": "age_bins",
+        "reason": "To categorize age at enrollment into bins for better interpretability and to capture non-linear relationships."
+      }
+    ]
+  }
+}

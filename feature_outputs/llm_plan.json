@@ -1,0 +1,57 @@
+{
+  "planner_status": "ok",
+  "actions": [
+    {
+      "action": "add_ratio_feature",
+      "source_columns": [
+        "Curricular units 1st sem (approved)",
+        "Curricular units 1st sem (enrolled)"
+      ],
+      "new_column": "approval_rate_1st_sem",
+      "reason": "To capture the efficiency of the first semester's curriculum in terms of approved units relative to enrolled units."
+    },
+    {
+      "action": "add_ratio_feature",
+      "source_columns": [
+        "Curricular units 2nd sem (approved)",
+        "Curricular units 2nd sem (enrolled)"
+      ],
+      "new_column": "approval_rate_2nd_sem",
+      "reason": "To capture the efficiency of the second semester's curriculum in terms of approved units relative to enrolled units."
+    },
+    {
+      "action": "add_difference_feature",
+      "source_columns": [
+        "Curricular units 1st sem (credited)",
+        "Curricular units 1st sem (evaluations)"
+      ],
+      "new_column": "credit_eval_diff_1st_sem",
+      "reason": "To understand the difference between credited and evaluated units in the first semester."
+    },
+    {
+      "action": "add_difference_feature",
+      "source_columns": [
+        "Curricular units 2nd sem (credited)",
+        "Curricular units 2nd sem (evaluations)"
+      ],
+      "new_column": "credit_eval_diff_2nd_sem",
+      "reason": "To understand the difference between credited and evaluated units in the second semester."
+    },
+    {
+      "action": "add_log_feature",
+      "source_columns": [
+        "Admission grade"
+      ],
+      "new_column": "log_admission_grade",
+      "reason": "To normalize the admission grade and reduce skewness in the distribution."
+    },
+    {
+      "action": "add_binned_feature",
+      "source_columns": [
+        "Age at enrollment"
+      ],
+      "new_column": "age_bins",
+      "reason": "To categorize age at enrollment into bins for better interpretability and to capture non-linear relationships."
+    }
+  ]
+}
