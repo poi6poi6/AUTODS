@@ -11,13 +11,13 @@
     "lightgbm"
   ],
   "candidate_models": [
-    "lightgbm",
     "xgboost",
+    "lightgbm",
     "random_forest",
     "svm_rbf",
     "logistic_regression"
   ],
-  "best_model_name": "lightgbm",
+  "best_model_name": "xgboost",
   "train_rows": 77,
   "train_feature_count": 3,
   "test_rows": 20,

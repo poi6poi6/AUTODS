@@ -1,15 +1,29 @@
 {
   "problem_type": "classification",
   "primary_metric": "roc_auc",
-  "best_model_name": "lightgbm",
+  "best_model_name": "xgboost",
   "benchmark_overview": {
     "candidate_model_count": 5,
     "primary_metric": "roc_auc",
-    "top_ranked_model": "lightgbm",
-    "selected_best_model": "lightgbm",
+    "top_ranked_model": "xgboost",
+    "selected_best_model": "xgboost",
     "comparison_table": [
       {
         "rank": 1,
+        "model_name": "xgboost",
+        "cv_accuracy": 0.6900000000000001,
+        "cv_precision": 0.7565656565656566,
+        "cv_recall": 0.725,
+        "cv_f1": 0.7168253968253968,
+        "cv_roc_auc": 0.6734126984126985,
+        "test_accuracy": 0.65,
+        "test_precision": 0.6666666666666666,
+        "test_recall": 0.7272727272727273,
+        "test_f1": 0.6956521739130435,
+        "test_roc_auc": 0.7070707070707071
+      },
+      {
+        "rank": 2,
         "model_name": "lightgbm",
         "cv_accuracy": 0.5591666666666667,
         "cv_precision": 0.6206060606060606,
@@ -21,20 +35,6 @@
         "test_recall": 0.7272727272727273,
         "test_f1": 0.6956521739130435,
         "test_roc_auc": 0.707070707070707
-      },
-      {
-        "rank": 2,
-        "model_name": "xgboost",
-        "cv_accuracy": 0.6633333333333333,
-        "cv_precision": 0.758939393939394,
-        "cv_recall": 0.6555555555555556,
-        "cv_f1": 0.6783179668628586,
-        "cv_roc_auc": 0.6548941798941799,
-        "test_accuracy": 0.6,
-        "test_precision": 0.6153846153846154,
-        "test_recall": 0.7272727272727273,
-        "test_f1": 0.6666666666666666,
-        "test_roc_auc": 0.6868686868686869
       },
       {
         "rank": 3,
@@ -71,45 +71,45 @@
         "cv_precision": 0.4166666666666667,
         "cv_recall": 0.3472222222222222,
         "cv_f1": 0.3777310924369748,
-        "cv_roc_auc": 0.3355820105820106,
+        "cv_roc_auc": 0.3318783068783069,
         "test_accuracy": 0.4,
         "test_precision": 0.4285714285714285,
         "test_recall": 0.2727272727272727,
-        "test_f1": 0.3333333333333333,
+        "test_f1": 0.3333333333333332,
         "test_roc_auc": 0.3939393939393939
       }
     ]
   },
   "best_model_selection_evidence": {
-    "selected_model": "lightgbm",
+    "selected_model": "xgboost",
     "selection_metric": "roc_auc",
-    "selection_metric_value": 0.707070707070707,
+    "selection_metric_value": 0.7070707070707071,
     "selection_rank": 1
   },
   "best_model_evaluation": {
-    "model_name": "lightgbm",
+    "model_name": "xgboost",
     "metrics": {
       "rank": 1,
-      "model_name": "lightgbm",
-      "cv_runtime_seconds": 0.3116,
-      "cv_accuracy": 0.5591666666666667,
-      "cv_precision": 0.6206060606060606,
-      "cv_recall": 0.6555555555555556,
-      "cv_f1": 0.6203842940685045,
-      "cv_roc_auc": 0.6306216931216931,
-      "cv_std_accuracy": 0.09046177830074606,
-      "cv_std_precision": 0.11282172647635563,
-      "cv_std_recall": 0.13704329315048902,
-      "cv_std_f1": 0.07028594553271808,
-      "cv_std_roc_auc": 0.11505047378014054,
+      "model_name": "xgboost",
+      "cv_runtime_seconds": 1.0315,
+      "cv_accuracy": 0.6900000000000001,
+      "cv_precision": 0.7565656565656566,
+      "cv_recall": 0.725,
+      "cv_f1": 0.7168253968253968,
+      "cv_roc_auc": 0.6734126984126985,
+      "cv_std_accuracy": 0.09521904571390465,
+      "cv_std_precision": 0.15132648185901015,
+      "cv_std_recall": 0.18434066692263396,
+      "cv_std_f1": 0.08928257490071614,
+      "cv_std_roc_auc": 0.12124688139669944,
       "test_accuracy": 0.65,
       "test_precision": 0.6666666666666666,
       "test_recall": 0.7272727272727273,
       "test_f1": 0.6956521739130435,
-      "test_roc_auc": 0.707070707070707
+      "test_roc_auc": 0.7070707070707071
     },
     "diagnostics": {
-      "best_model_name": "lightgbm",
+      "best_model_name": "xgboost",
       "train_rows": 77,
       "test_rows": 20,
       "data_quality_warnings": [
@@ -145,16 +145,16 @@
     "feature_importance_available": true,
     "feature_importance_top_rows": [
       {
+        "feature_name": "credit_score",
+        "importance": 0.376395583152771
+      },
+      {
         "feature_name": "purchase_history",
-        "importance": 233.0
+        "importance": 0.3709143996238708
       },
       {
         "feature_name": "age",
-        "importance": 183.0
-      },
-      {
-        "feature_name": "credit_score",
-        "importance": 183.0
+        "importance": 0.2526900172233581
       }
     ]
   },

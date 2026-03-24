@@ -4,12 +4,12 @@
 
 # Technical Report
 
-Generated: 2026-03-20 09:00:04
+Generated: 2026-03-24 14:05:59
 
 ## 1. Project Overview
 
-- **Project Name**: AutoDS Pipeline
-- **Dataset**: Processed Dataset
+- **Project Name**: Data Science Project
+- **Dataset**: Unknown
 - **Problem Type**: Classification
 
 ## 2. Data Analysis
@@ -50,10 +50,7 @@ Generated: 2026-03-20 09:00:04
 ## 5. Model Building
 
 ### Model Configuration
-- **Best Model**: Pipeline(steps=[('imputer', SimpleImputer(strategy='median')),
-                ('model',
-                 LGBMClassifier(learning_rate=0.05, n_estimators=300,
-                                random_state=42, verbose=-1))])
+- **Best Model**: LightGBM
 - **Number of Models Trained**: 5
 
 ### Model Characteristics
@@ -102,7 +99,7 @@ Generated: 2026-03-20 09:00:04
 
 ---
 
-**Report Generation Time**: 2026-03-20T09:00:04.673550
+**Report Generation Time**: 2026-03-24T14:05:59.996453
 
 
 ---
@@ -111,7 +108,7 @@ Generated: 2026-03-20 09:00:04
 
 # Business Report
 
-Generated: 2026-03-20 09:00:04
+Generated: 2026-03-24 14:05:59
 
 ## Executive Summary
 
@@ -120,19 +117,16 @@ This report summarizes the outcomes of an end-to-end data science project, inclu
 ### Project Achievements
 - ✅ Data successfully cleaned and processed
 - ✅ Feature engineering completed with 3 engineered features
-- ✅ Model training completed with Pipeline(steps=[('imputer', SimpleImputer(strategy='median')),
-                ('model',
-                 LGBMClassifier(learning_rate=0.05, n_estimators=300,
-                                random_state=42, verbose=-1))]) as the best model
+- ✅ Model training completed with LightGBM as the best model
 - ✅ Model performance is good with excellent roc_auc score
 
 ## Project Background
 
-**Business Objective**: Automated end-to-end data science pipeline
+**Business Objective**: Build predictive model
 
-**Key Business Problem**: Automated Data Science
+**Key Business Problem**: Need automated prediction
 
-**Target Audience**: Data Science Team
+**Target Audience**: Business analysis team
 
 ## Key Findings
 
@@ -221,4 +215,4 @@ Model Evaluation → Model Deployment
 
 ---
 
-**Report Generation Time**: 2026-03-20T09:00:04.673550
+**Report Generation Time**: 2026-03-24T14:05:59.996453

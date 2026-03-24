@@ -1,5 +1,5 @@
 {
-  "best_model_name": "lightgbm",
+  "best_model_name": "xgboost",
   "train_rows": 77,
   "test_rows": 20,
   "data_quality_warnings": [

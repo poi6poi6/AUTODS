@@ -7,7 +7,7 @@
     "cv_folds": 5,
     "random_state": 42,
     "save_artifacts": true,
-    "output_dir": "D:\\LangChain\\AUTODS_\\autods_pipeline_output\\04_modelling",
+    "output_dir": "autods_pipeline_output\\04_modelling",
     "use_llm_planner": true,
     "llm_model": "gpt-4o-mini",
     "llm_temperature": 0.0,
@@ -31,7 +31,7 @@
     "xgboost",
     "lightgbm"
   ],
-  "best_model_name": "lightgbm",
+  "best_model_name": "xgboost",
   "resolved_cv_folds": 5,
   "leaderboard_columns": [
     "rank",

@@ -1,12 +1,14 @@
 {
-  "meta": {
-    "project_name": "AutoDS Pipeline",
-    "dataset_name": "Processed Dataset",
-    "timestamp": "2026-03-20 09:00:04.645865"
+  "pipeline": {
+    "data_path": "_example_data_temp.csv",
+    "target_column": "target",
+    "problem_type": "classification",
+    "random_state": 42,
+    "output_dir": "autods_pipeline_output"
   },
-  "data_understanding": {
+  "understanding": {
     "status": "success",
-    "output_dir": "D:\\LangChain\\AUTODS_\\autods_pipeline_output\\01_understanding",
+    "output_dir": "C:\\Users\\43460\\Desktop\\autodata\\AUTODS_\\autods_pipeline_output\\01_understanding",
     "generated_files": [
       "data_profile.json",
       "data_quality_report.json",
@@ -15,7 +17,70 @@
       "data_understanding_metadata.json"
     ]
   },
-  "data_cleaning": {},
+  "cleaning": {
+    "metadata": {
+      "agent_name": "DataCleaner",
+      "timestamp": "2026-03-24T14:05:53.751147",
+      "version": "1.0"
+    },
+    "input_data": {
+      "shape": {
+        "rows": 100,
+        "columns": 6
+      },
+      "total_cells": 600
+    },
+    "output_data": {
+      "shape": {
+        "rows": 97,
+        "columns": 6
+      },
+      "total_cells": 582
+    },
+    "cleaning_summary": {
+      "rows_removed": 3,
+      "rows_retained": 97,
+      "rows_removed_percentage": 3.0,
+      "data_retention_percentage": 97.0
+    },
+    "column_classification": {
+      "numeric_columns": [
+        "customer_id",
+        "age",
+        "income",
+        "credit_score",
+        "purchase_history",
+        "target"
+      ],
+      "categorical_columns": [],
+      "special_format_columns": [],
+      "column_type_summary": {
+        "numeric_count": 6,
+        "categorical_count": 0,
+        "special_format_count": 0
+      }
+    },
+    "data_quality_metrics": {
+      "original": {
+        "completeness": 100.0,
+        "duplicates": 0,
+        "null_values": 0,
+        "null_percentage": 0.0
+      },
+      "cleaned": {
+        "completeness": 100.0,
+        "duplicates": 0,
+        "null_values": 0,
+        "null_percentage": 0.0
+      }
+    },
+    "cleaning_operations": {
+      "duplicates_removed": 0,
+      "missing_values_handled": true,
+      "anomalies_removed": "IQR method applied to numeric columns",
+      "special_formats_preserved": []
+    }
+  },
   "feature_engineering": {
     "target_column": "target",
     "problem_type": "classification",
@@ -44,133 +109,32 @@
     },
     "final_feature_count": 3
   },
-  "modeling": {
+  "modelling": {
     "status": "success",
     "problem_type": "classification",
     "primary_metric": "roc_auc",
-    "leaderboard": [
-      {
-        "rank": 1,
-        "model_name": "lightgbm",
-        "cv_runtime_seconds": 0.3116,
-        "cv_accuracy": 0.5591666666666667,
-        "cv_precision": 0.6206060606060606,
-        "cv_recall": 0.6555555555555556,
-        "cv_f1": 0.6203842940685045,
-        "cv_roc_auc": 0.6306216931216931,
-        "cv_std_accuracy": 0.09046177830074606,
-        "cv_std_precision": 0.11282172647635563,
-        "cv_std_recall": 0.13704329315048902,
-        "cv_std_f1": 0.07028594553271808,
-        "cv_std_roc_auc": 0.11505047378014054,
-        "test_accuracy": 0.65,
-        "test_precision": 0.6666666666666666,
-        "test_recall": 0.7272727272727273,
-        "test_f1": 0.6956521739130435,
-        "test_roc_auc": 0.707070707070707
-      },
-      {
-        "rank": 2,
-        "model_name": "xgboost",
-        "cv_runtime_seconds": 2.4802,
-        "cv_accuracy": 0.6633333333333333,
-        "cv_precision": 0.758939393939394,
-        "cv_recall": 0.6555555555555556,
-        "cv_f1": 0.6783179668628586,
-        "cv_roc_auc": 0.6548941798941799,
-        "cv_std_accuracy": 0.0559885901074694,
-        "cv_std_precision": 0.1414801072694829,
-        "cv_std_recall": 0.15401018084032347,
-        "cv_std_f1": 0.06359138788055199,
-        "cv_std_roc_auc": 0.12124976749194216,
-        "test_accuracy": 0.6,
-        "test_precision": 0.6153846153846154,
-        "test_recall": 0.7272727272727273,
-        "test_f1": 0.6666666666666666,
-        "test_roc_auc": 0.6868686868686869
-      },
-      {
-        "rank": 3,
-        "model_name": "random_forest",
-        "cv_runtime_seconds": 1.8256,
-        "cv_accuracy": 0.5875,
-        "cv_precision": 0.6205555555555555,
-        "cv_recall": 0.7027777777777777,
-        "cv_f1": 0.6560371517027864,
-        "cv_roc_auc": 0.6113756613756615,
-        "cv_std_accuracy": 0.14151953143569188,
-        "cv_std_precision": 0.11335741295175712,
-        "cv_std_recall": 0.12717247935843998,
-        "cv_std_f1": 0.11324838724089531,
-        "cv_std_roc_auc": 0.1410704208458886,
-        "test_accuracy": 0.55,
-        "test_precision": 0.5714285714285714,
-        "test_recall": 0.7272727272727273,
-        "test_f1": 0.64,
-        "test_roc_auc": 0.595959595959596
-      },
-      {
-        "rank": 4,
-        "model_name": "svm_rbf",
-        "cv_runtime_seconds": 0.0586,
-        "cv_accuracy": 0.5199999999999999,
-        "cv_precision": 0.5878571428571429,
-        "cv_recall": 0.4444444444444445,
-        "cv_f1": 0.5032880844645551,
-        "cv_roc_auc": 0.533068783068783,
-        "cv_std_accuracy": 0.09455304213920233,
-        "cv_std_precision": 0.0811775579724307,
-        "cv_std_recall": 0.12203268131382666,
-        "cv_std_f1": 0.10675999002379459,
-        "cv_std_roc_auc": 0.10891232695956331,
-        "test_accuracy": 0.55,
-        "test_precision": 0.5833333333333334,
-        "test_recall": 0.6363636363636364,
-        "test_f1": 0.6086956521739131,
-        "test_roc_auc": 0.4949494949494949
-      },
-      {
-        "rank": 5,
-        "model_name": "logistic_regression",
-        "cv_runtime_seconds": 0.1682,
-        "cv_accuracy": 0.36249999999999993,
-        "cv_precision": 0.4166666666666667,
-        "cv_recall": 0.3472222222222222,
-        "cv_f1": 0.3777310924369748,
-        "cv_roc_auc": 0.3355820105820106,
-        "cv_std_accuracy": 0.06922186552431729,
-        "cv_std_precision": 0.08307783963032334,
-        "cv_std_recall": 0.06334307917217433,
-        "cv_std_f1": 0.06934873631367111,
-        "cv_std_roc_auc": 0.09206729299457762,
-        "test_accuracy": 0.4,
-        "test_precision": 0.42857142857142855,
-        "test_recall": 0.2727272727272727,
-        "test_f1": 0.3333333333333333,
-        "test_roc_auc": 0.3939393939393939
-      }
-    ],
-    "best_model_name": "lightgbm",
-    "best_model": "Pipeline(steps=[('imputer', SimpleImputer(strategy='median')),\n                ('model',\n                 LGBMClassifier(learning_rate=0.05, n_estimators=300,\n                                random_state=42, verbose=-1))])",
+    "leaderboard": "   rank           model_name  cv_runtime_seconds  cv_accuracy  ...  test_precision  test_recall   test_f1  test_roc_auc\n0     1              xgboost              1.0315     0.690000  ...        0.666667     0.727273  0.695652      0.707071\n1     2             lightgbm              0.4224     0.559167  ...        0.666667     0.727273  0.695652      0.707071\n2     3        random_forest              3.4519     0.587500  ...        0.571429     0.727273  0.640000      0.595960\n3     4              svm_rbf              0.0619     0.520000  ...        0.583333     0.636364  0.608696      0.494949\n4     5  logistic_regression              0.0748     0.362500  ...        0.428571     0.272727  0.333333      0.393939\n\n[5 rows x 18 columns]",
+    "best_model_name": "xgboost",
+    "best_model": "Pipeline(steps=[('imputer', SimpleImputer(strategy='median')),\n                ('model',\n                 XGBClassifier(base_score=0.5, booster='gbtree', callbacks=None,\n                               colsample_bylevel=1, colsample_bynode=1,\n                               colsample_bytree=0.9, early_stopping_rounds=None,\n                               enable_categorical=False, eval_metric='logloss',\n                               gamma=0, gpu_id=-1, grow_policy='depthwise',\n                               importance_type=None, interaction_constraints='',\n                               learning_rate=0.05, max_bin=256,\n                               max_cat_to_onehot=4, max_delta_step=0,\n                               max_depth=6, max_leaves=0, min_child_weight=1,\n                               missing=nan, monotone_constraints='()',\n                               n_estimators=300, n_jobs=0, num_parallel_tree=1,\n                               predictor='auto', random_state=42, reg_alpha=0,\n                               reg_lambda=1, ...))])",
     "best_model_metrics": {
       "rank": 1,
-      "model_name": "lightgbm",
-      "cv_runtime_seconds": 0.3116,
-      "cv_accuracy": 0.5591666666666667,
-      "cv_precision": 0.6206060606060606,
-      "cv_recall": 0.6555555555555556,
-      "cv_f1": 0.6203842940685045,
-      "cv_roc_auc": 0.6306216931216931,
-      "cv_std_accuracy": 0.09046177830074606,
-      "cv_std_precision": 0.11282172647635563,
-      "cv_std_recall": 0.13704329315048902,
-      "cv_std_f1": 0.07028594553271808,
-      "cv_std_roc_auc": 0.11505047378014054,
+      "model_name": "xgboost",
+      "cv_runtime_seconds": 1.0315,
+      "cv_accuracy": 0.6900000000000001,
+      "cv_precision": 0.7565656565656566,
+      "cv_recall": 0.725,
+      "cv_f1": 0.7168253968253968,
+      "cv_roc_auc": 0.6734126984126985,
+      "cv_std_accuracy": 0.09521904571390465,
+      "cv_std_precision": 0.15132648185901015,
+      "cv_std_recall": 0.18434066692263396,
+      "cv_std_f1": 0.08928257490071614,
+      "cv_std_roc_auc": 0.12124688139669944,
       "test_accuracy": 0.65,
       "test_precision": 0.6666666666666666,
       "test_recall": 0.7272727272727273,
       "test_f1": 0.6956521739130435,
-      "test_roc_auc": 0.707070707070707
+      "test_roc_auc": 0.7070707070707071
     },
     "predictions": {
       "logistic_regression": {
@@ -219,26 +183,26 @@
           0
         ],
         "test_scores": [
-          0.528984499942429,
-          0.4709092999801586,
-          0.4923084845271073,
-          0.5611821787463016,
-          0.4871599678500854,
-          0.4617949818871583,
-          0.5165931279254471,
-          0.46332815324793813,
-          0.48327478787503114,
-          0.492958113331987,
-          0.4715911668831796,
-          0.5303379587601305,
-          0.4751206127459161,
-          0.513373271820988,
-          0.4709108593447788,
-          0.4698082540062242,
-          0.4645877894695927,
-          0.4834984138010132,
-          0.5184764039653722,
-          0.5303919505603675
+          0.528966957225123,
+          0.47087458191946385,
+          0.4922810032477282,
+          0.5611706121769489,
+          0.487155389448392,
+          0.46179300771864124,
+          0.5165938481482536,
+          0.46331278565859013,
+          0.4832372143970199,
+          0.4929576932413034,
+          0.47158457757896766,
+          0.5303032074122669,
+          0.4751285881852787,
+          0.5133616668924563,
+          0.4708879513145863,
+          0.46979436522665896,
+          0.46458443808283095,
+          0.4834715038320934,
+          0.5184790064888342,
+          0.5303604635134339
         ]
       },
       "random_forest": {
@@ -356,24 +320,24 @@
         ],
         "test_scores": [
           0.5208211845250937,
-          0.5421161926510462,
+          0.542116192651046,
           0.6466842801908673,
           0.4651877291012529,
-          0.45210543994268915,
-          0.40982673891876326,
-          0.43754734680058516,
-          0.6796670159046307,
-          0.5282281425734693,
+          0.4521054399426894,
+          0.4098267389187631,
+          0.43754734680058494,
+          0.6796670159046309,
+          0.5282281425734692,
           0.544378082674761,
           0.577375701461648,
-          0.573460060793682,
+          0.5734600607936818,
           0.5062973497572857,
-          0.4610172345047786,
-          0.6671228721757064,
+          0.4610172345047776,
+          0.6671228721757061,
           0.6582291108959591,
-          0.3991550772901114,
+          0.3991550772901111,
           0.5850374688240094,
-          0.4663625753835768,
+          0.4663625753835767,
           0.5518726305310254
         ]
       },
@@ -396,7 +360,7 @@
           0,
           0,
           1,
-          1,
+          0,
           0,
           1
         ],
@@ -423,26 +387,26 @@
           0
         ],
         "test_scores": [
-          0.7879416346549988,
-          0.734425961971283,
-          0.8104365468025208,
-          0.9396806359291077,
-          0.9911264777183533,
-          0.9137799739837646,
-          0.85666424036026,
-          0.017887355759739876,
-          0.9080778360366821,
-          0.353913813829422,
-          0.9651603102684021,
-          0.4114719033241272,
-          0.4677927792072296,
-          0.9724480509757996,
-          0.053259607404470444,
-          0.24220289289951324,
-          0.9000767469406128,
-          0.714005708694458,
-          0.12777456641197205,
-          0.6441987156867981
+          0.7352718710899353,
+          0.7220503687858582,
+          0.7737668752670288,
+          0.9547663927078247,
+          0.9925270080566406,
+          0.9524984359741211,
+          0.8771334886550903,
+          0.021625570952892303,
+          0.9029579162597656,
+          0.40699663758277893,
+          0.9634249806404114,
+          0.3750462532043457,
+          0.4040297567844391,
+          0.9644856452941895,
+          0.06858749687671661,
+          0.26609158515930176,
+          0.9134678244590759,
+          0.29751354455947876,
+          0.14659374952316284,
+          0.6203798651695251
         ]
       },
       "lightgbm": {
@@ -515,7 +479,7 @@
       }
     },
     "diagnostics": {
-      "best_model_name": "lightgbm",
+      "best_model_name": "xgboost",
       "train_rows": 77,
       "test_rows": 20,
       "data_quality_warnings": [
@@ -541,20 +505,7 @@
         "0": 9
       }
     },
-    "best_model_feature_importance": [
-      {
-        "feature_name": "purchase_history",
-        "importance": 233.0
-      },
-      {
-        "feature_name": "age",
-        "importance": 183.0
-      },
-      {
-        "feature_name": "credit_score",
-        "importance": 183.0
-      }
-    ],
+    "best_model_feature_importance": "       feature_name  importance\n0      credit_score    0.376396\n1  purchase_history    0.370914\n2               age    0.252690",
     "summary": {
       "problem_type": "classification",
       "task_description": "AutoDS Modelling",
@@ -568,13 +519,13 @@
         "lightgbm"
       ],
       "candidate_models": [
-        "lightgbm",
         "xgboost",
+        "lightgbm",
         "random_forest",
         "svm_rbf",
         "logistic_regression"
       ],
-      "best_model_name": "lightgbm",
+      "best_model_name": "xgboost",
       "train_rows": 77,
       "train_feature_count": 3,
       "test_rows": 20,
@@ -599,7 +550,7 @@
         "cv_folds": 5,
         "random_state": 42,
         "save_artifacts": true,
-        "output_dir": "D:\\LangChain\\AUTODS_\\autods_pipeline_output\\04_modelling",
+        "output_dir": "autods_pipeline_output\\04_modelling",
         "use_llm_planner": true,
         "llm_model": "gpt-4o-mini",
         "llm_temperature": 0.0,
@@ -623,7 +574,7 @@
         "xgboost",
         "lightgbm"
       ],
-      "best_model_name": "lightgbm",
+      "best_model_name": "xgboost",
       "resolved_cv_folds": 5,
       "leaderboard_columns": [
         "rank",
@@ -658,15 +609,29 @@
   "evaluation": {
     "problem_type": "classification",
     "primary_metric": "roc_auc",
-    "best_model_name": "lightgbm",
+    "best_model_name": "xgboost",
     "benchmark_overview": {
       "candidate_model_count": 5,
       "primary_metric": "roc_auc",
-      "top_ranked_model": "lightgbm",
-      "selected_best_model": "lightgbm",
+      "top_ranked_model": "xgboost",
+      "selected_best_model": "xgboost",
       "comparison_table": [
         {
           "rank": 1,
+          "model_name": "xgboost",
+          "cv_accuracy": 0.6900000000000001,
+          "cv_precision": 0.7565656565656566,
+          "cv_recall": 0.725,
+          "cv_f1": 0.7168253968253968,
+          "cv_roc_auc": 0.6734126984126985,
+          "test_accuracy": 0.65,
+          "test_precision": 0.6666666666666666,
+          "test_recall": 0.7272727272727273,
+          "test_f1": 0.6956521739130435,
+          "test_roc_auc": 0.7070707070707071
+        },
+        {
+          "rank": 2,
           "model_name": "lightgbm",
           "cv_accuracy": 0.5591666666666667,
           "cv_precision": 0.6206060606060606,
@@ -678,20 +643,6 @@
           "test_recall": 0.7272727272727273,
           "test_f1": 0.6956521739130435,
           "test_roc_auc": 0.707070707070707
-        },
-        {
-          "rank": 2,
-          "model_name": "xgboost",
-          "cv_accuracy": 0.6633333333333333,
-          "cv_precision": 0.758939393939394,
-          "cv_recall": 0.6555555555555556,
-          "cv_f1": 0.6783179668628586,
-          "cv_roc_auc": 0.6548941798941799,
-          "test_accuracy": 0.6,
-          "test_precision": 0.6153846153846154,
-          "test_recall": 0.7272727272727273,
-          "test_f1": 0.6666666666666666,
-          "test_roc_auc": 0.6868686868686869
         },
         {
           "rank": 3,
@@ -728,45 +679,45 @@
           "cv_precision": 0.4166666666666667,
           "cv_recall": 0.3472222222222222,
           "cv_f1": 0.3777310924369748,
-          "cv_roc_auc": 0.3355820105820106,
+          "cv_roc_auc": 0.3318783068783069,
           "test_accuracy": 0.4,
           "test_precision": 0.4285714285714285,
           "test_recall": 0.2727272727272727,
-          "test_f1": 0.3333333333333333,
+          "test_f1": 0.3333333333333332,
           "test_roc_auc": 0.3939393939393939
         }
       ]
     },
     "best_model_selection_evidence": {
-      "selected_model": "lightgbm",
+      "selected_model": "xgboost",
       "selection_metric": "roc_auc",
-      "selection_metric_value": 0.707070707070707,
+      "selection_metric_value": 0.7070707070707071,
       "selection_rank": 1
     },
     "best_model_evaluation": {
-      "model_name": "lightgbm",
+      "model_name": "xgboost",
       "metrics": {
         "rank": 1,
-        "model_name": "lightgbm",
-        "cv_runtime_seconds": 0.3116,
-        "cv_accuracy": 0.5591666666666667,
-        "cv_precision": 0.6206060606060606,
-        "cv_recall": 0.6555555555555556,
-        "cv_f1": 0.6203842940685045,
-        "cv_roc_auc": 0.6306216931216931,
-        "cv_std_accuracy": 0.09046177830074606,
-        "cv_std_precision": 0.11282172647635563,
-        "cv_std_recall": 0.13704329315048902,
-        "cv_std_f1": 0.07028594553271808,
-        "cv_std_roc_auc": 0.11505047378014054,
+        "model_name": "xgboost",
+        "cv_runtime_seconds": 1.0315,
+        "cv_accuracy": 0.6900000000000001,
+        "cv_precision": 0.7565656565656566,
+        "cv_recall": 0.725,
+        "cv_f1": 0.7168253968253968,
+        "cv_roc_auc": 0.6734126984126985,
+        "cv_std_accuracy": 0.09521904571390465,
+        "cv_std_precision": 0.15132648185901015,
+        "cv_std_recall": 0.18434066692263396,
+        "cv_std_f1": 0.08928257490071614,
+        "cv_std_roc_auc": 0.12124688139669944,
         "test_accuracy": 0.65,
         "test_precision": 0.6666666666666666,
         "test_recall": 0.7272727272727273,
         "test_f1": 0.6956521739130435,
-        "test_roc_auc": 0.707070707070707
+        "test_roc_auc": 0.7070707070707071
       },
       "diagnostics": {
-        "best_model_name": "lightgbm",
+        "best_model_name": "xgboost",
         "train_rows": 77,
         "test_rows": 20,
         "data_quality_warnings": [
@@ -802,16 +753,16 @@
       "feature_importance_available": true,
       "feature_importance_top_rows": [
         {
+          "feature_name": "credit_score",
+          "importance": 0.376395583152771
+        },
+        {
           "feature_name": "purchase_history",
-          "importance": 233.0
+          "importance": 0.3709143996238708
         },
         {
           "feature_name": "age",
-          "importance": 183.0
-        },
-        {
-          "feature_name": "credit_score",
-          "importance": 183.0
+          "importance": 0.2526900172233581
         }
       ]
     },
@@ -819,11 +770,5 @@
       "Training sample size is very small for academic performance claims; treat current metrics as smoke-test evidence only.",
       "Test sample size is too small for stable generalisation claims; prefer a larger held-out test set before reporting benchmark conclusions."
     ]
-  },
-  "business_context": {
-    "use_case": "Automated Data Science",
-    "industry": "Technology",
-    "target_audience": "Data Science Team",
-    "business_goal": "Automated end-to-end data science pipeline"
   }
 }

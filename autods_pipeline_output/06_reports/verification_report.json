@@ -1,0 +1,460 @@
+{
+  "is_valid": true,
+  "issues": [
+    {
+      "level": "info",
+      "step": "01_understanding",
+      "message": "Found file: data_profile.json"
+    },
+    {
+      "level": "info",
+      "step": "01_understanding",
+      "message": "JSON parsed successfully: data_profile.json"
+    },
+    {
+      "level": "info",
+      "step": "01_understanding",
+      "message": "Found file: data_quality_report.json"
+    },
+    {
+      "level": "info",
+      "step": "01_understanding",
+      "message": "JSON parsed successfully: data_quality_report.json"
+    },
+    {
+      "level": "info",
+      "step": "01_understanding",
+      "message": "Found file: data_understanding_metadata.json"
+    },
+    {
+      "level": "info",
+      "step": "01_understanding",
+      "message": "JSON parsed successfully: data_understanding_metadata.json"
+    },
+    {
+      "level": "info",
+      "step": "01_understanding",
+      "message": "Found file: data_understanding_summary.json"
+    },
+    {
+      "level": "info",
+      "step": "01_understanding",
+      "message": "JSON parsed successfully: data_understanding_summary.json"
+    },
+    {
+      "level": "info",
+      "step": "01_understanding",
+      "message": "Found file: target_analysis.json"
+    },
+    {
+      "level": "info",
+      "step": "01_understanding",
+      "message": "JSON parsed successfully: target_analysis.json"
+    },
+    {
+      "level": "warning",
+      "step": "01_understanding",
+      "message": "data_understanding_summary.json missing suggested key: 'summary'"
+    },
+    {
+      "level": "info",
+      "step": "02_cleaning",
+      "message": "Found file: cleaned_data.csv"
+    },
+    {
+      "level": "info",
+      "step": "02_cleaning",
+      "message": "CSV loaded successfully: cleaned_data.csv, shape=(97, 6)"
+    },
+    {
+      "level": "info",
+      "step": "02_cleaning",
+      "message": "Found file: cleaning_report.json"
+    },
+    {
+      "level": "info",
+      "step": "02_cleaning",
+      "message": "JSON parsed successfully: cleaning_report.json"
+    },
+    {
+      "level": "warning",
+      "step": "02_cleaning",
+      "message": "cleaning_report.json missing suggested key: 'cleaning_actions'"
+    },
+    {
+      "level": "info",
+      "step": "03_feature_engineering",
+      "message": "Found file: feature_metadata.json"
+    },
+    {
+      "level": "info",
+      "step": "03_feature_engineering",
+      "message": "JSON parsed successfully: feature_metadata.json"
+    },
+    {
+      "level": "info",
+      "step": "03_feature_engineering",
+      "message": "Found file: feature_summary.json"
+    },
+    {
+      "level": "info",
+      "step": "03_feature_engineering",
+      "message": "JSON parsed successfully: feature_summary.json"
+    },
+    {
+      "level": "info",
+      "step": "03_feature_engineering",
+      "message": "Found file: llm_plan.json"
+    },
+    {
+      "level": "info",
+      "step": "03_feature_engineering",
+      "message": "JSON parsed successfully: llm_plan.json"
+    },
+    {
+      "level": "info",
+      "step": "03_feature_engineering",
+      "message": "Found file: preprocessor.joblib"
+    },
+    {
+      "level": "info",
+      "step": "03_feature_engineering",
+      "message": "Artifact exists: preprocessor.joblib"
+    },
+    {
+      "level": "info",
+      "step": "03_feature_engineering",
+      "message": "Found file: X_engineered.csv"
+    },
+    {
+      "level": "info",
+      "step": "03_feature_engineering",
+      "message": "CSV loaded successfully: X_engineered.csv, shape=(97, 3)"
+    },
+    {
+      "level": "info",
+      "step": "03_feature_engineering",
+      "message": "Found file: X_train.csv"
+    },
+    {
+      "level": "info",
+      "step": "03_feature_engineering",
+      "message": "CSV loaded successfully: X_train.csv, shape=(77, 3)"
+    },
+    {
+      "level": "info",
+      "step": "03_feature_engineering",
+      "message": "Found file: X_test.csv"
+    },
+    {
+      "level": "info",
+      "step": "03_feature_engineering",
+      "message": "CSV loaded successfully: X_test.csv, shape=(20, 3)"
+    },
+    {
+      "level": "info",
+      "step": "03_feature_engineering",
+      "message": "Found file: y.csv"
+    },
+    {
+      "level": "info",
+      "step": "03_feature_engineering",
+      "message": "CSV loaded successfully: y.csv, shape=(97, 1)"
+    },
+    {
+      "level": "info",
+      "step": "03_feature_engineering",
+      "message": "Found file: y_train.csv"
+    },
+    {
+      "level": "info",
+      "step": "03_feature_engineering",
+      "message": "CSV loaded successfully: y_train.csv, shape=(77, 1)"
+    },
+    {
+      "level": "info",
+      "step": "03_feature_engineering",
+      "message": "Found file: y_test.csv"
+    },
+    {
+      "level": "info",
+      "step": "03_feature_engineering",
+      "message": "CSV loaded successfully: y_test.csv, shape=(20, 1)"
+    },
+    {
+      "level": "warning",
+      "step": "03_feature_engineering",
+      "message": "feature_metadata.json missing suggested key: 'feature_count'"
+    },
+    {
+      "level": "warning",
+      "step": "03_feature_engineering",
+      "message": "feature_summary.json missing suggested key: 'summary'"
+    },
+    {
+      "level": "warning",
+      "step": "03_feature_engineering",
+      "message": "llm_plan.json missing suggested key: 'plan'"
+    },
+    {
+      "level": "info",
+      "step": "04_modelling",
+      "message": "Found file: best_model.joblib"
+    },
+    {
+      "level": "info",
+      "step": "04_modelling",
+      "message": "Artifact exists: best_model.joblib"
+    },
+    {
+      "level": "info",
+      "step": "04_modelling",
+      "message": "Found file: best_model_feature_importance.csv"
+    },
+    {
+      "level": "info",
+      "step": "04_modelling",
+      "message": "CSV loaded successfully: best_model_feature_importance.csv, shape=(3, 2)"
+    },
+    {
+      "level": "info",
+      "step": "04_modelling",
+      "message": "Found file: best_model_metrics.json"
+    },
+    {
+      "level": "info",
+      "step": "04_modelling",
+      "message": "JSON parsed successfully: best_model_metrics.json"
+    },
+    {
+      "level": "info",
+      "step": "04_modelling",
+      "message": "Found file: best_model_predictions.csv"
+    },
+    {
+      "level": "info",
+      "step": "04_modelling",
+      "message": "CSV loaded successfully: best_model_predictions.csv, shape=(20, 3)"
+    },
+    {
+      "level": "info",
+      "step": "04_modelling",
+      "message": "Found file: diagnostics.json"
+    },
+    {
+      "level": "info",
+      "step": "04_modelling",
+      "message": "JSON parsed successfully: diagnostics.json"
+    },
+    {
+      "level": "info",
+      "step": "04_modelling",
+      "message": "Found file: leaderboard.csv"
+    },
+    {
+      "level": "info",
+      "step": "04_modelling",
+      "message": "CSV loaded successfully: leaderboard.csv, shape=(5, 18)"
+    },
+    {
+      "level": "info",
+      "step": "04_modelling",
+      "message": "Found file: llm_plan.json"
+    },
+    {
+      "level": "info",
+      "step": "04_modelling",
+      "message": "JSON parsed successfully: llm_plan.json"
+    },
+    {
+      "level": "info",
+      "step": "04_modelling",
+      "message": "Found file: modelling_metadata.json"
+    },
+    {
+      "level": "info",
+      "step": "04_modelling",
+      "message": "JSON parsed successfully: modelling_metadata.json"
+    },
+    {
+      "level": "info",
+      "step": "04_modelling",
+      "message": "Found file: modelling_summary.json"
+    },
+    {
+      "level": "info",
+      "step": "04_modelling",
+      "message": "JSON parsed successfully: modelling_summary.json"
+    },
+    {
+      "level": "warning",
+      "step": "04_modelling",
+      "message": "best_model_metrics.json missing suggested key: 'best_model'"
+    },
+    {
+      "level": "warning",
+      "step": "04_modelling",
+      "message": "diagnostics.json missing suggested key: 'status'"
+    },
+    {
+      "level": "warning",
+      "step": "04_modelling",
+      "message": "modelling_metadata.json missing suggested key: 'task_type'"
+    },
+    {
+      "level": "warning",
+      "step": "04_modelling",
+      "message": "modelling_summary.json missing suggested key: 'summary'"
+    },
+    {
+      "level": "warning",
+      "step": "04_modelling",
+      "message": "llm_plan.json missing suggested key: 'plan'"
+    },
+    {
+      "level": "info",
+      "step": "05_evaluation",
+      "message": "Found file: evaluation_comparison_table.csv"
+    },
+    {
+      "level": "info",
+      "step": "05_evaluation",
+      "message": "CSV loaded successfully: evaluation_comparison_table.csv, shape=(5, 18)"
+    },
+    {
+      "level": "info",
+      "step": "05_evaluation",
+      "message": "Found file: evaluation_summary.json"
+    },
+    {
+      "level": "info",
+      "step": "05_evaluation",
+      "message": "JSON parsed successfully: evaluation_summary.json"
+    },
+    {
+      "level": "warning",
+      "step": "05_evaluation",
+      "message": "evaluation_summary.json missing suggested key: 'summary'"
+    },
+    {
+      "level": "info",
+      "step": "06_reports",
+      "message": "Found file: pipeline_report_input.json"
+    },
+    {
+      "level": "info",
+      "step": "06_reports",
+      "message": "JSON parsed successfully: pipeline_report_input.json"
+    },
+    {
+      "level": "info",
+      "step": "06_reports",
+      "message": "Found file: report.json"
+    },
+    {
+      "level": "info",
+      "step": "06_reports",
+      "message": "JSON parsed successfully: report.json"
+    },
+    {
+      "level": "info",
+      "step": "06_reports",
+      "message": "Found file: report.md"
+    },
+    {
+      "level": "info",
+      "step": "06_reports",
+      "message": "Text file is non-empty: report.md"
+    },
+    {
+      "level": "warning",
+      "step": "06_reports",
+      "message": "report.json missing suggested key: 'report'"
+    },
+    {
+      "level": "info",
+      "step": "handoff",
+      "message": "Found file: cleaned_data.csv"
+    },
+    {
+      "level": "info",
+      "step": "handoff",
+      "message": "CSV loaded successfully: cleaned_data.csv, shape=(97, 6)"
+    },
+    {
+      "level": "info",
+      "step": "handoff",
+      "message": "Found file: X_engineered.csv"
+    },
+    {
+      "level": "info",
+      "step": "handoff",
+      "message": "CSV loaded successfully: X_engineered.csv, shape=(97, 3)"
+    },
+    {
+      "level": "info",
+      "step": "handoff",
+      "message": "Found file: X_test.csv"
+    },
+    {
+      "level": "info",
+      "step": "handoff",
+      "message": "CSV loaded successfully: X_test.csv, shape=(20, 3)"
+    },
+    {
+      "level": "info",
+      "step": "handoff",
+      "message": "Found file: y_test.csv"
+    },
+    {
+      "level": "info",
+      "step": "handoff",
+      "message": "CSV loaded successfully: y_test.csv, shape=(20, 1)"
+    },
+    {
+      "level": "info",
+      "step": "handoff",
+      "message": "Found file: best_model_predictions.csv"
+    },
+    {
+      "level": "info",
+      "step": "handoff",
+      "message": "CSV loaded successfully: best_model_predictions.csv, shape=(20, 3)"
+    },
+    {
+      "level": "info",
+      "step": "handoff",
+      "message": "Found file: best_model_metrics.json"
+    },
+    {
+      "level": "info",
+      "step": "handoff",
+      "message": "JSON parsed successfully: best_model_metrics.json"
+    },
+    {
+      "level": "info",
+      "step": "handoff",
+      "message": "Found file: evaluation_summary.json"
+    },
+    {
+      "level": "info",
+      "step": "handoff",
+      "message": "JSON parsed successfully: evaluation_summary.json"
+    },
+    {
+      "level": "info",
+      "step": "handoff",
+      "message": "Found file: pipeline_report_input.json"
+    },
+    {
+      "level": "info",
+      "step": "handoff",
+      "message": "JSON parsed successfully: pipeline_report_input.json"
+    }
+  ],
+  "summary": {
+    "error_count": 0,
+    "warning_count": 12,
+    "info_count": 78
+  }
+}

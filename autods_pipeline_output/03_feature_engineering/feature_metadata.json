@@ -13,7 +13,7 @@
     "drop_high_correlation": true,
     "correlation_threshold": 0.95,
     "save_artifacts": true,
-    "output_dir": "D:\\LangChain\\AUTODS_\\autods_pipeline_output\\03_feature_engineering",
+    "output_dir": "autods_pipeline_output\\03_feature_engineering",
     "random_state": 42,
     "use_llm_planner": true,
     "llm_model": "gpt-4.1-mini",
